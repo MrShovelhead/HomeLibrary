@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Edit Book</h1>
+<form th:action="@{/books/update}" method="post">
+    <input type="hidden" name="id" th:value="${book.id}">
+
+    <label>Book Title</label>
+    <input type="text" name="title" th:value="${book.title}">
+
+    <label>Book Author</label>
+    <input type="text" name="author" th:value="${book.author}">
+
+    <label>Number of pages</label>
+    <input type="number" name="pages" min="0" required th:value="${book.pages}">
+
+    <label>Is Hardback</label>
+    <input type="checkbox" name="hardback" th:checked="${book.hardback}">
+
+    <button type="submit">Update Book</button>
+
+</form>
+
+</body>
+</html>

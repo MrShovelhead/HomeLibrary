@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Add new book</h1>
+<form action="/books" method="post">
+    <label>Book Title</label>
+    <input type="text" name="title">
+    <label>Book Author</label>
+    <input type="text" name="author">
+    <label>Number of pages</label>
+    <input type="number" name="pages" min="0" required>
+    <label>Is Hardback</label>
+    <input type="checkbox" checked name="hardback">
+    <input type="submit" value="Submit">
+
+</form>
+<h2>All Books</h2>
+<div th:if="${!#lists.isEmpty(books)}">
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Pages</th>
+        <th>Hardback</th>
+        <th>Update Book</th>
+        <th>Delete Book</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.pages}"></td>
+        <td th:text="${book.hardback ? '✔' : '✘'}"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn">
+                Update
+            </a>
+        </td>
+        <td>
+            <form th:action="@{/books/delete}" method="post">
+                <input type="hidden" name="id" th:value="${book.id}">
+                <button type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Delete this book?')">
+                    Delete
+                </button>
+            </form>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+</div>
+<div th:if="${#lists.isEmpty(books)}">
+    <p>No books found</p>
+</div>
+
+
+</body>
+</html>
